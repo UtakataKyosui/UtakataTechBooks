@@ -1,0 +1,17 @@
+{
+    "name": "workflows",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "ghats build src/ci.ts",
+        "watch": "ghats build src/ci.ts --watch"
+    },
+    "dependencies": {
+        "ghats": "^0.2.0",
+        "typescript": "^5.3.3"
+    },
+    "devDependencies": {
+        "@swc-node/register": "^1.6.8"
+    }
+}
