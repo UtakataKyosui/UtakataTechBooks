@@ -1,0 +1,5 @@
+{
+    "**/*.md": [
+        "moon run textlint:lint --"
+    ]
+}
