@@ -1,0 +1,10 @@
+type: 'library'
+language: 'javascript'
+
+tasks:
+  lint:
+    command: 'pnpm run lint'
+    inputs:
+      - '**/*.md'
+      - '.textlintrc.json'
+      - 'prh.yml'

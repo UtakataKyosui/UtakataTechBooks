@@ -1,0 +1,10 @@
+version: 1
+rules:
+  - expected: JavaScript
+    pattern: javascript
+  - expected: TypeScript
+    pattern: typescript
+  - expected: GitHub
+    pattern: Github
+  - expected: Open Source
+    pattern: OpenSource
