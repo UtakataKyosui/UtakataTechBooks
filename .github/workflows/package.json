@@ -4,11 +4,11 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "ghats build src/ci.ts",
-        "watch": "ghats build src/ci.ts --watch"
+        "build": "ghats build src/ci.ts src/claude.ts",
+        "watch": "ghats build src/ci.ts src/claude.ts --watch"
     },
     "dependencies": {
-        "ghats": "^0.2.0",
+        "ghats": "^0.10.3",
         "typescript": "^5.3.3"
     },
     "devDependencies": {
