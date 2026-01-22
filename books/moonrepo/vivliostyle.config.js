@@ -1,7 +1,16 @@
 // @ts-check
 import { defineConfig } from '@vivliostyle/cli';
 
+import { VFM } from "@vivliostyle/vfm";
+import rehypeMermaid from "rehype-mermaid";
+
 export default defineConfig({
+  documentProcessor: /** @type {(option: import("@vivliostyle/vfm").StringifyMarkdownOptions, metadata: import("@vivliostyle/vfm").Metadata) => import("unified").Processor} */ (
+    (config, metadata) => {
+      return VFM(config, metadata)
+        .use(/** @type {any} */(rehypeMermaid), { strategy: 'img-png' });
+    }
+  ),
   title: "Moonrepoを使った多言語モノレポ環境",
   author: "UtaktaKyosui",
   language: "japanese",

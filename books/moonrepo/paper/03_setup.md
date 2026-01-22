@@ -1,13 +1,13 @@
 # 第1章: 初期設定
 
-今回の環境を整える上で、
+今回の環境を整えるうえで、
 いくつかのツールを導入します。
 
 - `proto`
 - `Node.js`
 - `pnpm`
 - `git`
-- `moon`（本書において、これを`Moonrepo`と今後呼称します）
+- `moon`（本書において、これを `Moonrepo` と呼称する）
 
 を今回使用します。
 これらには入れる順番があるので、
@@ -31,14 +31,14 @@ proto install node --pin local
 proto install pnpm --pin local
 ```
 
-今回は、`proto`を使って、
+今回は、`proto` を使って、
 それらのツールの導入と
-バージョン管理を行います。
+バージョン管理をします。
 これは`Moonrepo`と組み合わせて利用することが公式から推奨されているためです。
 
 この際、これらのコマンドを実行したディレクトリで、
 `.prototools`というファイルが作成されます。
-これは`proto`がバージョン管理を行ううえで必要なファイルであるため
+これは `proto` がバージョン管理するうえで必要なファイルであるため、
 削除せず、維持しておいてください。
 
 ### 第2章: `Moonrepo`の紹介
@@ -76,7 +76,22 @@ Moonrepo の初期化が完了すると、
 
 #### Backend API
 
-- Loco（Axum + SeaORMで作成されたRailsライクなRustのバックエンドフレームワーク）
+- Loco（Axum + SeaORM で作成された Rails ライクな Rust のバックエンドフレームワーク）
+
+```mermaid
+flowchart TB
+    subgraph Frontend
+        User[利用者画面<br/>Next.js + TypeScript<br/>TailwindCSS + shadcn/ui]
+        Admin[管理者画面<br/>Next.js + TypeScript<br/>TailwindCSS + shadcn/ui]
+    end
+
+    subgraph Backend
+        API[Backend API<br/>Loco / Rust]
+    end
+
+    User --> API
+    Admin --> API
+```
 
 <div style="break-after: page;"></div>
 
@@ -99,14 +114,12 @@ src/
 └── packages
 ```
 
-上記の技術スタックだと、
-`packages`に配置するものとして、
+上記の技術スタックだと、`packages` に配置するものとして、
+以下の 3 つが考えられます。
 
 - TypeScript
 - shadcn/ui のコンポーネント
 - React
-
-の 3 つが考えられます。
 
 理由ですが、**基本的に不変かつ共通して扱うもの**だからです。
 
@@ -183,7 +196,7 @@ vivliostyle build manuscript.md -s A4 -o output.pdf
 
 ### Configuration File
 
-For publications with multiple chapters or sections, use a configuration file (`vivliostyle.config.js`):
+For multi-chapter publications, use a configuration file (`vivliostyle.config.js`):
 
 ```js
 // @ts-check

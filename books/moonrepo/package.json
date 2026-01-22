@@ -11,5 +11,10 @@
   },
   "dependencies": {
     "@vivliostyle/cli": "10.3.0"
+  },
+  "devDependencies": {
+    "@vivliostyle/vfm": "^2.5.0",
+    "playwright": "^1.57.0",
+    "rehype-mermaid": "^3.0.0"
   }
 }
