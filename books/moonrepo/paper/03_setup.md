@@ -60,24 +60,6 @@ Moonrepo の初期化が完了すると、
 
 今回は、以下の技術構成の Web アプリケーションを開発することとしましょう。
 
-#### 利用者画面
-
-- Next.js
-- TypeScript
-- TailwindCSS
-- shadcn/ui
-
-#### 管理者画面
-
-- Next.js
-- TypeScript
-- TailwindCSS
-- shadcn/ui
-
-#### Backend API
-
-- Loco（Axum + SeaORM で作成された Rails ライクな Rust のバックエンドフレームワーク）
-
 ```mermaid
 flowchart TB
     subgraph Frontend
@@ -120,14 +102,13 @@ src/
 - TypeScript
 - shadcn/ui のコンポーネント
 - React
+- Next.js
 
 理由ですが、**基本的に不変かつ共通して扱うもの**だからです。
 
 加えて、Web アプリケーションの挙動を決定するほどの設定ファイルがないことも理由です。
 
-よほどのことがない限りは、この 3 つを大きく変更することはないでしょう。
-同じように共通している Next.js を`packages`に配置するのも考えましたが、
-`next.config.ts`は個別に設定する必要があるため、これは見送りました。
+よほどのことがない限りは、これらを大きく変更することはないでしょう。
 
 <div style="break-after: page;" />
 
@@ -138,7 +119,7 @@ src/
 
 ```sh
 cd packages
-mkdir {typescript,shadcn-ui,react}
+mkdir {typescript,shadcn-ui,react,nextjs}
 ```
 
 そうすると、以下のディレクトリ構造が作成されます。
@@ -148,6 +129,7 @@ packages/
 ├── typescript
 ├── shadcn-ui
 └── react
+└── nextjs
 ```
 
 それぞれのディレクトリに、以下のコマンドを実行してください。
@@ -158,66 +140,4 @@ pnpm init -y
 
 そうしたら、それぞれのディレクトリで
 パッケージを導入してください。
-### Getting Started
 
-Creating a new publication project is simple. Run one of the following commands:
-
-```sh
-npm create book
-```
-
-The interactive setup wizard will guide you through:
-
-1. Choosing a template (Minimal, Basic or community templates)
-2. Selecting a theme for your publication
-3. Configuring basic metadata (title, author, language)
-
-### Basic Commands
-
-Once your project is set up, you can use these essential commands:
-
-**Preview your document:**
-
-```sh
-vivliostyle preview manuscript.md
-```
-
-**Build a PDF:**
-
-```sh
-vivliostyle build manuscript.md -o output.pdf
-```
-
-**Specify page size:**
-
-```sh
-vivliostyle build manuscript.md -s A4 -o output.pdf
-```
-
-### Configuration File
-
-For multi-chapter publications, use a configuration file (`vivliostyle.config.js`):
-
-```js
-// @ts-check
-import { defineConfig } from '@vivliostyle/cli';
-
-export default defineConfig({
-  title: 'My Book Title',
-  author: 'Author Name',
-  language: 'en',
-  size: 'A4',
-  theme: '@vivliostyle/theme-techbook',
-  entry: ['chapter1.md', 'chapter2.md', 'chapter3.md'],
-  output: 'book.pdf',
-});
-```
-
-This configuration allows you to:
-
-- Combine multiple source files into a single publication
-- Apply consistent styling across all chapters
-- Set publication metadata
-- Configure output options
-
-For more information, visit the [Vivliostyle CLI documentation](https://github.com/vivliostyle/vivliostyle-cli#readme).

@@ -248,3 +248,22 @@
   border-left: 4px solid #e24a4a;
   background-color: #fff0f0;
 } */
+
+/* ===================================
+ * Mermaid Diagram Styles
+ * =================================== */
+
+/* Mermaid図のサイズ制御（rehype-mermaidがimg-pngで生成する画像に適用） */
+img[id^="mermaid-"] {
+  max-width: 55%;
+  width: 55%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+}
+
+/* Mermaid図を含む段落のスタイル */
+p:has(img[id^="mermaid-"]) {
+  text-align: center;
+  page-break-inside: avoid;
+}
